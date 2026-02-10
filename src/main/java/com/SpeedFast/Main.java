@@ -2,6 +2,7 @@ package com.SpeedFast;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
+import com.SpeedFast.concurrente.SimuladorConcurrente;
 
 public class Main {
 
@@ -16,17 +17,18 @@ public class Main {
 
         while (!salir) {
             try {
-                System.out.println("\nMenú principal:");
+                System.out.println("\nMenu principal:");
                 System.out.println("1. Crear nuevo pedido");
                 System.out.println("2. Asignar repartidor");
                 System.out.println("3. Despachar pedido");
                 System.out.println("4. Cancelar pedido");
                 System.out.println("5. Ver historial");
-                System.out.println("6. Salir");
-                System.out.print("Seleccione una opción: ");
+                System.out.println("6. Simular entregas concurrentes");
+                System.out.println("7. Salir");
+                System.out.print("Seleccione una opcion: ");
 
                 int opcion = scanner.nextInt();
-                scanner.nextLine(); // limpiar salto
+                scanner.nextLine();
 
                 switch (opcion) {
                     case 1 -> pedidoActual = crearPedido(scanner);
@@ -36,7 +38,9 @@ public class Main {
                             String nombre = scanner.nextLine();
                             pedidoActual.asignarRepartidor(nombre);
                             System.out.println("→ Repartidor asignado correctamente.");
-                        } else System.out.println("No hay un pedido activo. Crea uno primero.");
+                        } else {
+                            System.out.println("No hay un pedido activo. Crea uno primero.");
+                        }
                     }
                     case 3 -> {
                         if (pedidoActual != null) {
@@ -49,20 +53,25 @@ public class Main {
                             );
                             System.out.println("Pedido despachado correctamente.");
                             pedidoActual = null;
-                        } else System.out.println("No hay un pedido activo para despachar.");
+                        } else {
+                            System.out.println("No hay un pedido activo para despachar.");
+                        }
                     }
                     case 4 -> {
                         if (pedidoActual != null) {
                             System.out.println("→ Pedido cancelado exitosamente.");
                             pedidoActual = null;
-                        } else System.out.println("No hay un pedido activo para cancelar.");
+                        } else {
+                            System.out.println("No hay un pedido activo para cancelar.");
+                        }
                     }
                     case 5 -> controlador.verHistorial();
-                    case 6 -> {
+                    case 6 -> SimuladorConcurrente.ejecutarSimulacion();
+                    case 7 -> {
                         salir = true;
                         System.out.println("Saliendo del sistema... ¡Gracias por usar SpeedFast!");
                     }
-                    default -> System.out.println("Opción invalida, intenta nuevamente.");
+                    default -> System.out.println("Opcion invalida, intenta nuevamente.");
                 }
 
             } catch (InputMismatchException e) {
@@ -91,7 +100,7 @@ public class Main {
             int id = scanner.nextInt();
             scanner.nextLine();
 
-            System.out.print("Ingrese la dirección de entrega: ");
+            System.out.print("Ingrese la direccion de entrega: ");
             String direccion = scanner.nextLine();
 
             System.out.print("Ingrese la distancia (km): ");
@@ -109,7 +118,9 @@ public class Main {
                 System.out.println("\nPedido creado exitosamente:");
                 pedido.mostrarResumen();
                 System.out.println("Tiempo estimado de entrega: " + pedido.calcularTiempoEntrega() + " minutos");
-            } else System.out.println("Error. No se creo el pedido.");
+            } else {
+                System.out.println("Error. No se creo el pedido.");
+            }
 
             return pedido;
 
@@ -118,7 +129,7 @@ public class Main {
             scanner.nextLine();
             return null;
         } catch (Exception e) {
-            System.out.println(" Error al crear el pedido: " + e.getMessage());
+            System.out.println("Error al crear el pedido: " + e.getMessage());
             return null;
         }
     }
