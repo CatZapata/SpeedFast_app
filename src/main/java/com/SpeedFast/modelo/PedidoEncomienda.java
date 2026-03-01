@@ -1,24 +1,24 @@
-package com.SpeedFast;
+package com.SpeedFast.modelo;
 
 import com.SpeedFast.interfaces.Despachable;
 import com.SpeedFast.interfaces.Cancelable;
 
-public class PedidoExpress extends Pedido implements Despachable, Cancelable {
+public class PedidoEncomienda extends Pedido implements Despachable, Cancelable {
 
-    public PedidoExpress(int idPedido, String direccionEntrega, double distanciaKm) {
+    public PedidoEncomienda(int idPedido, String direccionEntrega, double distanciaKm) {
         super(idPedido, direccionEntrega, distanciaKm);
     }
 
     @Override
     public void asignarRepartidor() {
-        System.out.println("[Pedido Express]");
+        System.out.println("[Pedido Encomienda]");
         System.out.println("Asignando repartidor...");
-        System.out.println("→ Repartidor mas cercano con disponibilidad inmediata encontrado.");
+        System.out.println("→ Validando peso y embalaje... OK");
     }
 
     @Override
     public int calcularTiempoEntrega() {
-        return getDistanciaKm() > 5 ? 15 : 10;
+        return (int) Math.round(20 + 1.5 * getDistanciaKm());
     }
 
     @Override
@@ -28,6 +28,6 @@ public class PedidoExpress extends Pedido implements Despachable, Cancelable {
 
     @Override
     public void cancelar() {
-        System.out.println("→ Pedido express cancelado exitosamente.");
+        System.out.println("→ Pedido de encomienda cancelado exitosamente.");
     }
 }

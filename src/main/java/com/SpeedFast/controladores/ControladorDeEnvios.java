@@ -1,4 +1,4 @@
-package com.SpeedFast;
+package com.SpeedFast.controladores;
 
 import com.SpeedFast.interfaces.Rastreable;
 import java.util.ArrayList;

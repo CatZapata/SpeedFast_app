@@ -1,4 +1,4 @@
-package com.SpeedFast;
+package com.SpeedFast.modelo;
 
 
 public abstract class Pedido {

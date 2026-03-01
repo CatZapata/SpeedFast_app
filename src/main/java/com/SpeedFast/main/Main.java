@@ -1,8 +1,13 @@
-package com.SpeedFast;
+package com.SpeedFast.main;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import com.SpeedFast.concurrente.SimuladorConcurrente;
+import com.SpeedFast.controladores.ControladorDeEnvios;
+import com.SpeedFast.modelo.Pedido;
+import com.SpeedFast.modelo.PedidoComida;
+import com.SpeedFast.modelo.PedidoEncomienda;
+import com.SpeedFast.modelo.PedidoExpress;
 
 public class Main {
 
