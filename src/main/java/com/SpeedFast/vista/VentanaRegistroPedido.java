@@ -5,6 +5,7 @@ import com.SpeedFast.modelo.Pedido;
 import com.SpeedFast.modelo.PedidoComida;
 import com.SpeedFast.modelo.PedidoEncomienda;
 import com.SpeedFast.modelo.PedidoExpress;
+import com.SpeedFast.dao.PedidoDAO;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,7 +20,9 @@ public class VentanaRegistroPedido extends JFrame {
         setTitle("Registrar Pedido");
         setSize(400, 300);
         setLocationRelativeTo(null);
-        setLayout(new GridLayout(5, 2, 10, 10));
+
+        JPanel panel = new JPanel(new GridLayout(5, 2, 10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
         JLabel lblId = new JLabel("ID:");
         JTextField txtId = new JTextField();
@@ -34,7 +37,6 @@ public class VentanaRegistroPedido extends JFrame {
         JComboBox<String> cmbTipo = new JComboBox<>(new String[]{"Comida", "Encomienda", "Express"});
 
         JButton btnGuardar = new JButton("Guardar");
-
         btnGuardar.addActionListener(e -> {
             try {
                 int id = Integer.parseInt(txtId.getText());
@@ -43,7 +45,7 @@ public class VentanaRegistroPedido extends JFrame {
                 String tipo = (String) cmbTipo.getSelectedItem();
 
                 if (direccion.isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "La dirección no puede estar vacía.", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "La direccion no puede estar vacía.", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
@@ -53,21 +55,26 @@ public class VentanaRegistroPedido extends JFrame {
                     default -> new PedidoExpress(id, direccion, distancia);
                 };
 
-                listaPedidos.add(pedido);
-                JOptionPane.showMessageDialog(this, "Pedido registrado correctamente.", "Exito", JOptionPane.INFORMATION_MESSAGE);
+                PedidoDAO dao = new PedidoDAO();
+                dao.guardar(pedido);
+
+                JOptionPane.showMessageDialog(this, "Pedido guardado correctamente en la base de datos.", "Exito", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
 
             } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(this, "Ingrese solo numeros.", "Error", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Ingrese solo valores numericos en los campos ID y Distancia.", "Error", JOptionPane.ERROR_MESSAGE);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, "Error inesperado: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         });
 
-        add(lblId); add(txtId);
-        add(lblDireccion); add(txtDireccion);
-        add(lblDistancia); add(txtDistancia);
-        add(lblTipo); add(cmbTipo);
-        add(new JLabel()); add(btnGuardar);
+        panel.add(lblId); panel.add(txtId);
+        panel.add(lblDireccion); panel.add(txtDireccion);
+        panel.add(lblDistancia); panel.add(txtDistancia);
+        panel.add(lblTipo); panel.add(cmbTipo);
+        panel.add(new JLabel()); panel.add(btnGuardar);
 
+        add(panel);
         setVisible(true);
     }
 

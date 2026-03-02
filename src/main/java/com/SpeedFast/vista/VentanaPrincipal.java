@@ -2,7 +2,6 @@ package com.SpeedFast.vista;
 
 import javax.swing.*;
 import java.awt.*;
-import com.SpeedFast.vista.*;
 
 public class VentanaPrincipal extends JFrame {
 
@@ -11,11 +10,16 @@ public class VentanaPrincipal extends JFrame {
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setLayout(new GridLayout(4, 1, 10, 10));
+
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
         JLabel titulo = new JLabel("SPEEDFAST", SwingConstants.CENTER);
         titulo.setFont(new Font("Monospaced", Font.BOLD, 22));
+        panel.add(titulo, BorderLayout.NORTH);
+        titulo.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 
+        JPanel panelBotones = new JPanel(new GridLayout(3, 1, 0, 10));
         JButton btnRegistrar = new JButton("Registrar Pedido");
         JButton btnListar = new JButton("Ver Pedidos");
         JButton btnAsignar = new JButton("Asignar Repartidor / Iniciar Entrega");
@@ -26,11 +30,13 @@ public class VentanaPrincipal extends JFrame {
                 JOptionPane.showMessageDialog(this, "Continuara...", "Informacion", JOptionPane.INFORMATION_MESSAGE)
         );
 
-        add(titulo);
-        add(btnRegistrar);
-        add(btnListar);
-        add(btnAsignar);
+        panelBotones.add(btnRegistrar);
+        panelBotones.add(btnListar);
+        panelBotones.add(btnAsignar);
 
+        panel.add(panelBotones, BorderLayout.CENTER);
+
+        add(panel);
         setVisible(true);
     }
 }

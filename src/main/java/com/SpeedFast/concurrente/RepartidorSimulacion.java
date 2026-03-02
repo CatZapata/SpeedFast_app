@@ -2,12 +2,12 @@ package com.SpeedFast.concurrente;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public class Repartidor implements Runnable {
+public class RepartidorSimulacion implements Runnable {
 
     private final String nombre;
     private final ZonaDeCarga zona;
 
-    public Repartidor(String nombre, ZonaDeCarga zona) {
+    public RepartidorSimulacion(String nombre, ZonaDeCarga zona) {
         this.nombre = nombre;
         this.zona = zona;
     }
@@ -20,7 +20,7 @@ public class Repartidor implements Runnable {
                 if (pedido == null) {
                     if (zona.estaVacia()) {
                         synchronized (System.out) {
-                            System.out.println("[Repartidor - " + nombre + "] No hay mas pedidos. Finaliza su turno.");
+                            System.out.println("[RepartidorSimulacion - " + nombre + "] No hay mas pedidos. Finaliza su turno.");
                         }
                         break;
                     } else continue;
@@ -29,10 +29,10 @@ public class Repartidor implements Runnable {
 
                 synchronized (System.out) {
                     System.out.println("────────────────────────────────────────────");
-                    System.out.println("[Repartidor - " + nombre + "] Retirando pedido #" + pedido.getId() + "...");
+                    System.out.println("[RepartidorSimulacion - " + nombre + "] Retirando pedido #" + pedido.getId() + "...");
                     pedido.setEstado(EstadoPedido.EN_REPARTO);
-                    System.out.println("[Repartidor - " + nombre + "] Estado: " + pedido.getEstado());
-                    System.out.println("[Repartidor - " + nombre + "] Entregando pedido #" + pedido.getId() + "...");
+                    System.out.println("[RepartidorSimulacion - " + nombre + "] Estado: " + pedido.getEstado());
+                    System.out.println("[RepartidorSimulacion - " + nombre + "] Entregando pedido #" + pedido.getId() + "...");
                 }
 
 
@@ -41,7 +41,7 @@ public class Repartidor implements Runnable {
 
                 synchronized (System.out) {
                     pedido.setEstado(EstadoPedido.ENTREGADO);
-                    System.out.println("[Repartidor - " + nombre + "] Estado: " + pedido.getEstado());
+                    System.out.println("[RepartidorSimulacion - " + nombre + "] Estado: " + pedido.getEstado());
                     System.out.println("────────────────────────────────────────────\n");
                 }
             }
@@ -49,7 +49,7 @@ public class Repartidor implements Runnable {
             Thread.currentThread().interrupt();
         } catch (Exception e) {
             synchronized (System.out) {
-                System.out.println("[Repartidor - " + nombre + "] Error: " + e.getMessage());
+                System.out.println("[RepartidorSimulacion - " + nombre + "] Error: " + e.getMessage());
             }
         }
     }

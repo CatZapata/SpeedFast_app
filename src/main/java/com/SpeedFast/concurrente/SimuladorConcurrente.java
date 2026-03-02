@@ -23,9 +23,9 @@ public class SimuladorConcurrente {
 
 
         ExecutorService executor = Executors.newFixedThreadPool(3);
-        executor.submit(new Repartidor("Nath", zona));
-        executor.submit(new Repartidor("Hige", zona));
-        executor.submit(new Repartidor("Diego", zona));
+        executor.submit(new RepartidorSimulacion("Nath", zona));
+        executor.submit(new RepartidorSimulacion("Hige", zona));
+        executor.submit(new RepartidorSimulacion("Diego", zona));
 
         executor.shutdown();
         try {

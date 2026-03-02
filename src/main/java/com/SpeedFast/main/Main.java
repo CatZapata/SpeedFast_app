@@ -42,7 +42,7 @@ public class Main {
                             System.out.print("Nombre del repartidor: ");
                             String nombre = scanner.nextLine();
                             pedidoActual.asignarRepartidor(nombre);
-                            System.out.println("→ Repartidor asignado correctamente.");
+                            System.out.println("→ RepartidorSimulacion asignado correctamente.");
                         } else {
                             System.out.println("No hay un pedido activo. Crea uno primero.");
                         }

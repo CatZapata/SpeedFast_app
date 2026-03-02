@@ -13,7 +13,7 @@ public class PedidoExpress extends Pedido implements Despachable, Cancelable {
     public void asignarRepartidor() {
         System.out.println("[Pedido Express]");
         System.out.println("Asignando repartidor...");
-        System.out.println("→ Repartidor mas cercano con disponibilidad inmediata encontrado.");
+        System.out.println("→ RepartidorSimulacion mas cercano con disponibilidad inmediata encontrado.");
     }
 
     @Override
