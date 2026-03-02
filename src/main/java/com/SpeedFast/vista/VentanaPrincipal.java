@@ -7,7 +7,7 @@ public class VentanaPrincipal extends JFrame {
 
     public VentanaPrincipal() {
         setTitle("SpeedFast - Gestion de Entregas");
-        setSize(400, 300);
+        setSize(400, 350);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -19,20 +19,21 @@ public class VentanaPrincipal extends JFrame {
         panel.add(titulo, BorderLayout.NORTH);
         titulo.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 
-        JPanel panelBotones = new JPanel(new GridLayout(3, 1, 0, 10));
+        JPanel panelBotones = new JPanel(new GridLayout(4, 1, 0, 10));
         JButton btnRegistrar = new JButton("Registrar Pedido");
         JButton btnListar = new JButton("Ver Pedidos");
-        JButton btnAsignar = new JButton("Asignar Repartidor / Iniciar Entrega");
+        JButton btnRepartidores = new JButton("Ver Repartidores");
+        JButton btnEntregas = new JButton("Ver Entregas");
 
         btnRegistrar.addActionListener(e -> new VentanaRegistroPedido());
         btnListar.addActionListener(e -> new VentanaListaPedidos());
-        btnAsignar.addActionListener(e ->
-                JOptionPane.showMessageDialog(this, "Continuara...", "Informacion", JOptionPane.INFORMATION_MESSAGE)
-        );
+        btnRepartidores.addActionListener(e -> new VentanaRepartidor());
+        btnEntregas.addActionListener(e -> new VentanaEntrega());
 
         panelBotones.add(btnRegistrar);
         panelBotones.add(btnListar);
-        panelBotones.add(btnAsignar);
+        panelBotones.add(btnRepartidores);
+        panelBotones.add(btnEntregas);
 
         panel.add(panelBotones, BorderLayout.CENTER);
 

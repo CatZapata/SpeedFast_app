@@ -11,6 +11,7 @@ public class Entrega {
     private LocalDate fecha;
     private LocalTime hora;
 
+    // Crea una entrega
     public Entrega(int idPedido, int idRepartidor, LocalDate fecha, LocalTime hora) {
         this.idPedido = idPedido;
         this.idRepartidor = idRepartidor;
@@ -18,8 +19,38 @@ public class Entrega {
         this.hora = hora;
     }
 
-    public int getIdPedido() { return idPedido; }
-    public int getIdRepartidor() { return idRepartidor; }
-    public LocalDate getFecha() { return fecha; }
-    public LocalTime getHora() { return hora; }
+    // Lee una entrega de la BD
+    public Entrega(int id, int idPedido, int idRepartidor,
+                   LocalDate fecha, LocalTime hora) {
+        this.id = id;
+        this.idPedido = idPedido;
+        this.idRepartidor = idRepartidor;
+        this.fecha = fecha;
+        this.hora = hora;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getIdPedido() {
+        return idPedido;
+    }
+
+    public int getIdRepartidor() {
+        return idRepartidor;
+    }
+
+    public LocalDate getFecha() {
+        return fecha;
+    }
+
+    public LocalTime getHora() {
+        return hora;
+    }
+
+
+    public void setId(int id) {
+        this.id = id;
+    }
 }

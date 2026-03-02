@@ -45,7 +45,7 @@ public class VentanaRegistroPedido extends JFrame {
                 String tipo = (String) cmbTipo.getSelectedItem();
 
                 if (direccion.isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "La direccion no puede estar vacía.", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "La direccion no puede estar vacia.", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
 
@@ -56,7 +56,7 @@ public class VentanaRegistroPedido extends JFrame {
                 };
 
                 PedidoDAO dao = new PedidoDAO();
-                dao.guardar(pedido);
+                dao.create(pedido);
 
                 JOptionPane.showMessageDialog(this, "Pedido guardado correctamente en la base de datos.", "Exito", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
@@ -78,7 +78,7 @@ public class VentanaRegistroPedido extends JFrame {
         setVisible(true);
     }
 
-    public static List<Pedido> obtenerPedidos() {
+    public static List<Pedido> obtenerPedido() {
         return listaPedidos;
     }
 }

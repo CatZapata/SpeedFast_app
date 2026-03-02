@@ -5,44 +5,53 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RepartidorDAO {
+public class RepartidorDAO implements GenericDAO<Repartidor> {
 
-    public void guardar(Repartidor repartidor) {
+    @Override
+    public void create(Repartidor r) throws SQLException {
         String sql = "INSERT INTO repartidor (nombre) VALUES (?)";
-
         try (Connection conn = ConexionDB.conectar();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, repartidor.getNombre());
-            stmt.executeUpdate();
-
-            System.out.println("RepartidorSimulacion guardado correctamente.");
-
-        } catch (SQLException e) {
-            System.out.println("Error al guardar repartidor: " + e.getMessage());
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, r.getNombre());
+            ps.executeUpdate();
         }
     }
 
-    public List<Repartidor> listarTodos() {
+    @Override
+    public List<Repartidor> readAll() throws SQLException {
         List<Repartidor> lista = new ArrayList<>();
-        String sql = "SELECT * FROM repartidor";
-
+        String sql = "SELECT id, nombre FROM repartidor";
         try (Connection conn = ConexionDB.conectar();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
-
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                Repartidor r = new Repartidor(
+                lista.add(new Repartidor(
                         rs.getInt("id"),
                         rs.getString("nombre")
-                );
-                lista.add(r);
+                ));
             }
-
-        } catch (SQLException e) {
-            System.out.println("Error al listar repartidores: " + e.getMessage());
         }
-
         return lista;
+    }
+
+    @Override
+    public void update(Repartidor r) throws SQLException {
+        String sql = "UPDATE repartidor SET nombre=? WHERE id=?";
+        try (Connection conn = ConexionDB.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, r.getNombre());
+            ps.setInt(2, r.getId());
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void delete(int id) throws SQLException {
+        String sql = "DELETE FROM repartidor WHERE id=?";
+        try (Connection conn = ConexionDB.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
     }
 }

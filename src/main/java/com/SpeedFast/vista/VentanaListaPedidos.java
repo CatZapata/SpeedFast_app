@@ -10,7 +10,7 @@ import java.util.List;
 
 public class VentanaListaPedidos extends JFrame {
 
-    private JTable tablaPedidos;
+    private JTable tablaPedido;
     private DefaultTableModel modelo;
 
     public VentanaListaPedidos() {
@@ -23,34 +23,43 @@ public class VentanaListaPedidos extends JFrame {
 
         String[] columnas = {"ID", "Direccion", "Tipo", "Estado"};
         modelo = new DefaultTableModel(columnas, 0);
-        tablaPedidos = new JTable(modelo);
+        tablaPedido = new JTable(modelo);
 
-        panel.add(new JScrollPane(tablaPedidos), BorderLayout.CENTER);
+        panel.add(new JScrollPane(tablaPedido), BorderLayout.CENTER);
 
         JPanel panelBotones = new JPanel(new GridLayout(1, 1, 10, 10));
         JButton btnActualizar = new JButton("Actualizar lista");
-        btnActualizar.addActionListener(e -> cargarPedidos());
+        btnActualizar.addActionListener(e -> cargarPedido());
         panelBotones.add(btnActualizar);
 
         panel.add(panelBotones, BorderLayout.SOUTH);
 
         add(panel);
-        cargarPedidos();
+        cargarPedido();
         setVisible(true);
     }
 
-    private void cargarPedidos() {
+    private void cargarPedido() {
         modelo.setRowCount(0);
         PedidoDAO dao = new PedidoDAO();
-        List<Pedido> pedidos = dao.listarTodos();
 
-        for (Pedido p : pedidos) {
-            modelo.addRow(new Object[]{
-                    p.getIdPedido(),
-                    p.getDireccionEntrega(),
-                    p.getTipo(),
-                    p.getEstado()
-            });
+        try {
+            List<Pedido> pedidos = dao.readAll();
+
+            for (Pedido p : pedidos) {
+                modelo.addRow(new Object[]{
+                        p.getIdPedido(),
+                        p.getDireccionEntrega(),
+                        p.getTipo(),
+                        p.getEstado()
+                });
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar pedidos: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
